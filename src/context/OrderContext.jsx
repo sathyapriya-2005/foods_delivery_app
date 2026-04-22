@@ -30,8 +30,8 @@ const OrderProvider = ({ children }) => {
     const fetchOrders = async () => {
       try {
         const tokenRes = await getToken(
-          "E0323048",
-          "659759",
+          "E0423025",
+          "997532",
           "setA"
         );
 
@@ -52,10 +52,15 @@ const OrderProvider = ({ children }) => {
         dispatch({
           type: "SET_ORDERS",
           payload: cleanedOrders,
+          loading: false,
         });
       } catch (error) {
         console.error("Error fetching orders:", error);
-        dispatch({ type: "SET_ORDERS", payload: [] });
+        dispatch({
+          type: "SET_ORDERS",
+          payload: [],
+          loading: false,
+        });
       }
     };
 
